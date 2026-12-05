@@ -1,0 +1,47 @@
+{
+  "tiktokUsername": "ton_pseudo_tiktok",
+  "target": "TonPseudoMinecraft",
+
+  "rcon": { "host": "127.0.0.1", "port": 25575, "password": "CHANGE_MOI" },
+
+  "chat": {
+    "enabled": true,
+    "maxEntitiesPerMessage": 3,
+    "userCooldownSeconds": 3,
+    "blockedEntities": ["tnt", "tnt_minecart", "snow_golem", "warden", "ravager", "wither", "ender_dragon", "lightning_bolt"]
+  },
+
+  "_tts": "Lit tous les messages du chat. maxQueue = messages en attente max (les plus vieux sont oubliés si ça spamme). rate de -10 à 10.",
+  "tts": { "enabled": true, "voice": "Microsoft Hortense Desktop", "rate": 1, "volume": 100, "maxLength": 150, "maxQueue": 5, "readUsername": true },
+
+  "likes": { "enabled": true, "likesPerTnt": 100 },
+  "follow": { "enabled": true, "entity": "creeper" },
+
+  "_gifts": "Nom du cadeau (en minuscules, tel qu'affiché dans la console du bot) -> effet. Les actions sont répétées pour chaque cadeau d'une série (maxi maxRepeat).",
+  "gifts": {
+    "rose":            { "name": "TNT",                 "actions": [{ "type": "tnt", "count": 1 }] },
+    "gg":              { "name": "Creeper",             "actions": [{ "type": "summon", "entity": "creeper", "count": 1 }] },
+    "ice cream cone":  { "name": "Bonhommes de neige",  "actions": [{ "type": "summon", "entity": "snow_golem", "count": 3 }] },
+    "finger heart":    { "name": "Pluie de TNT",        "actions": [{ "type": "tntRain", "count": 10 }] },
+    "rosa":            { "name": "Horde de zombies",    "actions": [{ "type": "summon", "entity": "zombie", "count": 8 }] },
+    "perfume":         { "name": "Creepers chargés",    "actions": [{ "type": "summon", "entity": "creeper", "count": 3, "nbt": "powered:1b" }] },
+    "doughnut":        { "name": "Grosse pluie de TNT", "actions": [{ "type": "tntRain", "count": 30 }] },
+    "hand heart":      { "name": "WARDEN",              "maxRepeat": 5, "actions": [{ "type": "summon", "entity": "warden", "count": 1 }] },
+    "confetti":        { "name": "Pluie de Wardens",    "maxRepeat": 3, "actions": [{ "type": "rain", "entity": "warden", "count": 3 }] },
+    "corgi":           { "name": "Ravageurs",           "maxRepeat": 3, "actions": [{ "type": "summon", "entity": "ravager", "count": 3 }] },
+    "money gun":       { "name": "WITHER",              "maxRepeat": 2, "actions": [{ "type": "summon", "entity": "wither", "count": 1 }] },
+    "galaxy":          { "name": "APOCALYPSE",          "maxRepeat": 1, "actions": [
+        { "type": "summon", "entity": "wither", "count": 2 },
+        { "type": "rain", "entity": "warden", "count": 5 },
+        { "type": "tntRain", "count": 60 },
+        { "type": "summon", "entity": "lightning_bolt", "count": 5 }
+    ]},
+    "lion":            { "name": "ENDER DRAGON",        "maxRepeat": 1, "actions": [
+        { "type": "summon", "entity": "ender_dragon", "count": 1 },
+        { "type": "tntRain", "count": 100 }
+    ]}
+  },
+
+  "_defaultGift": "Tout cadeau non listé: 1 TNT par pièce (sur toi jusqu'à 5, en pluie au-delà), plafonné à max pour éviter de faire crasher le serveur.",
+  "defaultGift": { "tntPerCoin": 1, "max": 200 }
+}

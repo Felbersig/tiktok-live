@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gift Overlay</title>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --gold: #ffcf3f; --text: #fff; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { background: transparent; }
+  body { font-family: 'Silkscreen', monospace; color: var(--text); padding: 4px; width: max-content; }
+  .list { display: flex; flex-direction: column; gap: 3px; }
+  .row {
+    display: flex; align-items: center; gap: 6px;
+    background: rgba(10, 8, 6, 0.55);
+    border-radius: 6px; padding: 2px 6px 2px 2px; height: 40px;
+  }
+  .gift { width: 36px; height: 36px; object-fit: contain; flex: none; }
+  .coins { width: 46px; flex: none; font-size: 11px; color: var(--gold); text-shadow: 1px 1px 0 #000; display: flex; align-items: center; gap: 3px; }
+  .coin { width: 8px; height: 8px; border-radius: 50%; background: #ffcf3f; border: 1px solid #7a5200; flex: none; }
+  .arrow { color: rgba(255,255,255,.6); font-size: 12px; flex: none; }
+  .mobs { display: flex; gap: 14px; align-items: center; }
+  .mob { position: relative; width: 32px; height: 32px; flex: none; }
+  .mob img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(1px 1px 0 #000) drop-shadow(-1px -1px 0 rgba(0,0,0,.6)); }
+  .mob .n {
+    position: absolute; right: -5px; bottom: -4px; font-size: 11px; font-weight: 700;
+    text-shadow: 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000;
+  }
+  .mob .r {
+    position: absolute; left: -3px; top: -3px; font-size: 9px; line-height: 1;
+    filter: drop-shadow(1px 1px 0 #000);
+  }
+  .foot {
+    margin-top: 3px; background: rgba(10, 8, 6, 0.55); border-radius: 6px;
+    padding: 4px 8px; font-size: 10px; line-height: 1.5; text-shadow: 1px 1px 0 #000;
+  }
+  .foot b { color: var(--gold); font-weight: 400; }
+</style>
+</head>
+<body>
+  <div class="list" id="list"></div>
+  <div class="foot">
+    <b>CHAT</b> mob name = spawns on me<br>
+    <b>100 LIKES</b> = TNT &nbsp; <b>FOLLOW</b> = creeper
+  </div>
+<script>
+  const M = {
+    tnt: 'img/tnt.png', creeper: 'img/creeper.png', charged: 'img/charged_creeper.png',
+    snow: 'img/snow_golem.png', zombie: 'img/zombie.png', warden: 'img/warden.gif',
+    ravager: 'img/ravager.png', wither: 'img/wither.png', dragon: 'img/ender_dragon.gif',
+    lightning: 'img/lightning.png',
+  };
+  // [gift image, coins, [[mob, count, rain?]...]]
+  const ROWS = [
+    ['rose', '1', [['tnt', 1]]],
+    ['gg', '1', [['creeper', 1]]],
+    ['ice_cream_cone', '1', [['snow', 3]]],
+    ['finger_heart', '5', [['tnt', 10, 1]]],
+    ['rosa', '10', [['zombie', 8]]],
+    ['perfume', '20', [['charged', 3]]],
+    ['doughnut', '30', [['tnt', 30, 1]]],
+    ['hand_heart', '100', [['warden', 1]]],
+    ['confetti', '100', [['warden', 3, 1]]],
+    ['corgi', '299', [['ravager', 3]]],
+    ['money_gun', '500', [['wither', 1]]],
+    ['galaxy', '1K', [['wither', 2], ['warden', 5, 1], ['tnt', 60, 1], ['lightning', 5]]],
+    ['lion', '30K', [['dragon', 1], ['tnt', 100, 1]]],
+    [null, 'other', [['tnt', 1]], '= 1 per coin'],
+  ];
+  const list = document.getElementById('list');
+  for (const [img, coins, mobs, extra] of ROWS) {
+    const row = document.createElement('div');
+    row.className = 'row';
+    row.innerHTML =
+      (img ? `<img class="gift" src="img/gift_${img}.webp" alt="">` : `<span class="gift" style="display:grid;place-items:center;font-size:18px">?</span>`) +
+      `<span class="coins">${img ? '<span class="coin"></span>' : ''}${coins}</span><span class="arrow">&gt;</span>` +
+      `<div class="mobs">${mobs.map(([m, n, rain]) =>
+        `<div class="mob"><img src="${M[m]}" alt="${m}">${rain ? '<span class="r">☁</span>' : ''}<span class="n">x${n}</span></div>`).join('')}${extra ? `<span class="coins" style="width:auto">${extra}</span>` : ''}</div>`;
+    list.appendChild(row);
+  }
+</script>
+</body>
+</html>

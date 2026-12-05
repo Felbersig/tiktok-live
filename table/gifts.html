@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gift Effects</title>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #14110f;
+    --panel: #24201c;
+    --panel-2: #2d2823;
+    --edge: #0b0908;
+    --hi: #4a423a;
+    --text: #f2ede6;
+    --muted: #b3a999;
+    --gold: #ffcf3f;
+    --red: #ff4d3d;
+    --purple: #c77dff;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'VT323', monospace;
+    padding: 28px 16px;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  h1 {
+    font-family: 'Silkscreen', monospace;
+    font-size: clamp(28px, 5vw, 46px);
+    text-align: center;
+    letter-spacing: 1px;
+    color: var(--gold);
+    text-shadow: 4px 4px 0 #6b4a00;
+  }
+  .sub { text-align: center; color: var(--muted); font-size: 24px; margin: 6px 0 22px; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+
+  .row {
+    display: grid;
+    grid-template-columns: 170px 22px 1fr;
+    align-items: center;
+    gap: 10px;
+    background: var(--panel);
+    padding: 10px 14px;
+    border: 3px solid var(--edge);
+    box-shadow: inset 3px 3px 0 var(--hi), inset -3px -3px 0 #151210;
+  }
+  .row.big { background: var(--panel-2); grid-column: 1 / -1; }
+  .row.big .title { color: var(--red); }
+  .row.legend .title { color: var(--purple); }
+
+  .gift { display: flex; align-items: center; gap: 8px; }
+  .gift img { width: 60px; height: 60px; object-fit: contain; flex: none; }
+  .gname { font-size: 24px; line-height: 1; }
+  .coins { color: var(--gold); font-size: 22px; display: flex; align-items: center; gap: 4px; margin-top: 3px; }
+  .coin {
+    width: 14px; height: 14px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fff3a8, #ffcf3f 45%, #c98a00);
+    border: 1px solid #7a5200;
+  }
+
+  .arrow { font-family: 'Silkscreen', monospace; font-size: 26px; color: var(--muted); text-align: center; }
+
+  .fx { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .title { font-family: 'Silkscreen', monospace; font-size: 17px; color: var(--gold); }
+  .mobs { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-top: 4px; }
+  .mob {
+    position: relative; width: 66px; height: 66px; padding: 5px; flex: none;
+    background: #8b8b8b;
+    border: 2px solid; border-color: #373737 #ffffff #ffffff #373737;
+  }
+  .mob img { width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(2px 2px 0 rgba(0,0,0,.35)); }
+  .mob .n {
+    position: absolute; right: -6px; bottom: -4px;
+    font-family: 'Silkscreen', monospace; font-weight: 700; font-size: 17px;
+    color: #fff; text-shadow: 2px 2px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000;
+  }
+  .mob .rain {
+    position: absolute; left: -4px; top: -6px;
+    font-family: 'Silkscreen', monospace; font-size: 10px;
+    background: #2f6fd6; color: #fff; padding: 1px 4px; border: 2px solid #0b0908;
+  }
+
+  .footer {
+    margin-top: 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+  }
+  @media (max-width: 760px) { .footer { grid-template-columns: 1fr; } }
+  .tip {
+    background: var(--panel); border: 3px solid var(--edge);
+    box-shadow: inset 3px 3px 0 var(--hi), inset -3px -3px 0 #151210;
+    padding: 12px 14px; font-size: 22px; display: flex; align-items: center; gap: 12px;
+  }
+  .tip img { width: 44px; height: 44px; object-fit: contain; flex: none; }
+  .tip b { font-family: 'Silkscreen', monospace; font-weight: 400; color: var(--gold); font-size: 15px; display: block; }
+  .note { text-align: center; color: var(--muted); font-size: 20px; margin-top: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>GIFT EFFECTS</h1>
+  <p class="sub">Every gift spawns something on me in Minecraft</p>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="footer">
+    <div class="tip"><img src="img/creeper.png" alt=""><div><b>CHAT</b>Type any mob name and it spawns on me</div></div>
+    <div class="tip"><img src="img/tnt.png" alt=""><div><b>LIKES</b>Every 100 likes = 1 TNT</div></div>
+    <div class="tip"><img src="img/creeper.png" alt=""><div><b>FOLLOW</b>New follower = 1 Creeper</div></div>
+  </div>
+  <p class="note">Combos stack: 10 Roses = 10 TNT</p>
+</div>
+
+<script>
+  const M = {
+    tnt: 'img/tnt.png', creeper: 'img/creeper.png', charged: 'img/charged_creeper.png',
+    snow: 'img/snow_golem.png', zombie: 'img/zombie.png', warden: 'img/warden.gif',
+    ravager: 'img/ravager.png', wither: 'img/wither.png', dragon: 'img/ender_dragon.gif',
+    lightning: 'img/lightning.png',
+  };
+  // [gift image, gift name, coins, effect title, [[mob, count, rain?]...], style]
+  const ROWS = [
+    ['rose', 'Rose', '1', 'TNT', [['tnt', 1]]],
+    ['gg', 'GG', '1', 'Creeper', [['creeper', 1]]],
+    ['ice_cream_cone', 'Ice Cream', '1', 'Snow Golems', [['snow', 3]]],
+    ['finger_heart', 'Finger Heart', '5', 'TNT Rain', [['tnt', 10, 1]]],
+    ['rosa', 'Rosa', '10', 'Zombie Horde', [['zombie', 8]]],
+    ['perfume', 'Perfume', '20', 'Charged Creepers', [['charged', 3]]],
+    ['doughnut', 'Doughnut', '30', 'Big TNT Rain', [['tnt', 30, 1]]],
+    ['hand_heart', 'Hand Heart', '100', 'Warden', [['warden', 1]]],
+    ['confetti', 'Confetti', '100', 'Warden Rain', [['warden', 3, 1]]],
+    ['corgi', 'Corgi', '299', 'Ravagers', [['ravager', 3]]],
+    ['money_gun', 'Money Gun', '500', 'Wither', [['wither', 1]]],
+    [null, 'Any other gift', '1 coin', '1 TNT per coin', [['tnt', 1]], 'legend'],
+    ['galaxy', 'Galaxy', '1,000', 'Apocalypse', [['wither', 2], ['warden', 5, 1], ['tnt', 60, 1], ['lightning', 5]], 'big'],
+    ['lion', 'Lion', '29,999', 'Ender Dragon', [['dragon', 1], ['tnt', 100, 1]], 'big'],
+  ];
+
+  const grid = document.getElementById('grid');
+  for (const [img, name, coins, title, mobs, style] of ROWS) {
+    const row = document.createElement('div');
+    row.className = 'row' + (style ? ' ' + style : '');
+    const giftImg = img ? `<img src="img/gift_${img}.webp" alt="">` : `<img src="img/tnt.png" alt="" style="width:48px;height:48px;margin:6px">`;
+    row.innerHTML = `
+      <div class="gift">${giftImg}<div><div class="gname">${name}</div>
+        <div class="coins"><span class="coin"></span>${coins}</div></div></div>
+      <div class="arrow">&gt;</div>
+      <div class="fx"><div class="title">${title}</div><div class="mobs">${
+        mobs.map(([m, n, rain]) => `<div class="mob"><img src="${M[m]}" alt="${m}">${rain ? '<span class="rain">RAIN</span>' : ''}<span class="n">x${n}</span></div>`).join('')
+      }</div></div>`;
+    grid.appendChild(row);
+  }
+</script>
+</body>
+</html>
